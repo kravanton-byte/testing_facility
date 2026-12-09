@@ -206,6 +206,10 @@ h2{font-size:clamp(22px,6vw,30px)}
 .signoff{font-family:var(--f-display);font-weight:800;font-size:14px;text-align:center;transform:rotate(-2deg);margin:0}
 .signoff span{color:var(--red)}
 
+/* festive fir garland under the main cards */
+.card.festive{margin-bottom:22px}
+.card.festive::after{content:"";position:absolute;left:8px;right:8px;bottom:-30px;height:52px;pointer-events:none;
+  background:var(--decor) repeat-x center bottom / auto 52px}
 /* greeting */
 .hello{max-width:520px}
 .logos{display:flex;align-items:center;justify-content:center;gap:14px}
@@ -221,6 +225,30 @@ h2{font-size:clamp(22px,6vw,30px)}
 button{touch-action:manipulation}
 
 
+.close{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;cursor:pointer;font-size:18px;font-weight:800;line-height:1;color:var(--ink)}
+
+/* result: the cat's character is the headline */
+.typepic{display:block;width:min(340px,100%);height:auto;margin:-4px auto -6px}
+.type-name{font-size:clamp(26px,7.5vw,36px);color:var(--ink)}
+.type-txt{margin:0;text-align:center;font-size:15px;line-height:1.45;color:var(--muted);text-wrap:balance}
+.summary{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;font-size:13px}
+.summary span{background:var(--snow);border-radius:999px;padding:5px 12px}
+.summary b{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular-nums}
+.summary .rank{background:var(--ink);color:#fff;font-weight:700}
+.mixbtn{flex:none;width:100%;background:var(--snow);box-shadow:0 4px 0 var(--ink)}
+.sharebtn{flex:none;width:100%}
+.sharehint{margin:-8px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
+/* share window (fallback when the phone's share sheet is not available) */
+.shareimg{display:block;width:min(300px,100%);height:auto;margin:0 auto;border-radius:14px;border:2.5px solid var(--ink)}
+.sharetext{margin:0;text-align:center;font-size:13px;line-height:1.45;color:var(--muted);-webkit-user-select:text;user-select:text}
+a.btn{text-decoration:none;text-align:center;display:inline-block}
+.balance{background:var(--snow);border-radius:16px;padding:12px 14px;display:grid;gap:8px}
+.balance .bl-top{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:14px}
+.balance .bl-top b{font-family:var(--f-display);font-size:16px;font-variant-numeric:tabular-nums}
+.balance .bar{margin:0;background:#fff}
+.balance .bar i{transform-origin:left}
+.balance p{margin:0;font-size:12px;color:var(--muted);line-height:1.4}
+#scrMix .badges span{font-size:12px}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -247,7 +275,7 @@ button{touch-action:manipulation}
 
   <!-- GREETING: the first screen people see after scanning the QR code -->
   <section class="screen" id="scrHello">
-    <div class="card hello">
+    <div class="card hello festive">
       <div class="logos">
         <img class="um" src="assets/um-logo.webp" alt="UM" width="52" height="52">
         <img class="mf" src="assets/mediafuturism-logo.webp" alt="MediaFuturism" width="200" height="68">
@@ -256,7 +284,7 @@ button{touch-action:manipulation}
       <div class="txt">
         <p>Спасибо, что были с нами в этом году. Брифы, медиапланы, согласования «на вчера» и общие победы: всё это мы прошли вместе, и это было здорово.</p>
         <p>Желаем, чтобы в 2027-м охваты росли, частота попадала точно в цель, а бюджеты согласовывались с первого раза. И чтобы медиамикс был сбалансированным во всём, не только в медиа.</p>
-        <p>Пока вы читали, наши котики-медиапланеры уже размялись. Помогите им собрать самую охватную кампанию года!</p>
+        <p>А теперь немного игры. Выберите котика-медиапланера и соберите с ним самую охватную кампанию года. По вашему медиамиксу мы расскажем, какой у котика характер.</p>
       </div>
       <p class="sign">Ваша команда UM и MediaFuturism</p>
       <div class="actions">
@@ -267,37 +295,30 @@ button{touch-action:manipulation}
 
   <!-- MENU -->
   <section class="screen" id="scrMenu" hidden>
-    <div class="card">
+    <div class="card festive">
       <img class="logo" src="assets/mediafuturism-logo.webp" alt="MediaFuturism" width="230" height="78">
       <div>
         <div class="eyebrow">Новогодний флайт · 2027</div>
         <h1>Медиа<span>кот</span></h1>
       </div>
-      <p class="lead">Лови рейтинговый прайм, радиослоты с высоким AQH, блогеров, диджитал и наружку. Собери самую охватную кампанию года, пока не закончился бюджет.</p>
+      <p class="lead">Выбери котика, которым будешь играть. По медиамиксу, который он соберёт, мы определим его характер.</p>
       <div class="pick" role="group" aria-label="Выбор котика">
         <button class="cat-card" id="pickBoy" data-cat="boy" aria-pressed="true">
           <canvas width="236" height="236" data-preview="boy"></canvas>
-          <span class="nm">Котик</span><span class="tg">В плаще. Спасает дедлайны</span>
+          <span class="nm">Котик</span>
         </button>
         <button class="cat-card" id="pickGirl" data-cat="girl" aria-pressed="false">
           <canvas width="236" height="236" data-preview="girl"></canvas>
-          <span class="nm">Кошечка</span><span class="tg">Снегурочка в шарфе. Всегда в ресурсе</span>
+          <span class="nm">Кошечка</span>
         </button>
       </div>
       <ul class="rules">
-        <li><b>1</b><span>Веди котика мышкой или пальцем. Самые рейтинговые слоты убегают.</span></li>
+        <li><b>1</b><span>Веди котика пальцем или мышкой и лови ТВ, радио, блогеров, диджитал и наружку.</span></li>
         <li><b>2</b><span>Бюджет тает каждую секунду. Пойманные слоты возвращают часть денег.</span></li>
-        <li><b>3</b><span>Собирай все медиа: чем ровнее сплит, тем выше множитель микса.</span></li>
+        <li><b>3</b><span>Чем разнообразнее медиамикс, тем больше очков и тем интереснее характер котика.</span></li>
       </ul>
-      <div class="legend" aria-label="Медиа">
-        <span><i style="background:var(--red)"></i>ТВ</span>
-        <span><i style="background:var(--ink)"></i>Радио</span>
-        <span><i style="background:var(--pink)"></i>Блогеры</span>
-        <span><i style="background:var(--blue)"></i>Диджитал</span>
-        <span><i style="background:var(--gold)"></i>Наружка</span>
-      </div>
       <div class="actions">
-        <button class="btn primary" id="btnStart">Начать флайт</button>
+        <button class="btn primary" id="btnStart">Начать игру</button>
         
       </div>
       <p class="best" id="menuBest" hidden></p>
@@ -308,7 +329,7 @@ button{touch-action:manipulation}
   <section class="screen" id="scrPause" hidden>
     <div class="card">
       <div class="eyebrow">Пауза</div>
-      <h2>Флайт на паузе</h2>
+      <h2>Игра на паузе</h2>
       <p class="lead">Бюджет не тратится, слоты ждут.</p>
       <div class="actions">
         <button class="btn primary" id="btnResume">Продолжить</button>
@@ -319,30 +340,69 @@ button{touch-action:manipulation}
 
   <!-- RESULTS -->
   <section class="screen" id="scrOver" hidden>
-    <div class="card">
-      <div class="eyebrow">Бюджет освоен</div>
-      <div class="big" id="rContacts">0<small>млн контактов</small></div>
-      <div class="stats">
-        <div class="stat"><b id="rReach">0%</b><span>Охват 1+</span></div>
-        <div class="stat"><b id="rFreq">0</b><span>Частота</span></div>
-        <div class="stat"><b id="rTime">0:00</b><span>Длина флайта</span></div>
-        <div class="stat"><b id="rCaught">0</b><span>Слотов поймано</span></div>
+    <div class="card festive">
+      <div class="eyebrow">Бюджет освоен. Характер твоего котика</div>
+      <canvas class="typepic" id="rPic" width="600" height="420" aria-hidden="true"></canvas>
+      <h2 class="type-name" id="rArche"></h2>
+      <p class="type-txt" id="rArcheTxt"></p>
+      <div class="summary">
+        <span class="rank" id="rRank"></span>
+        <span><b id="rContacts">0</b> млн контактов</span>
+        <span>охват <b id="rReach">0%</b></span>
       </div>
-      <div class="split">
-        <div class="donut" id="rDonut"></div>
-        <ul id="rSplit"></ul>
-      </div>
-      <div class="arche"><div class="lbl">Твой медиатип</div><div class="nm" id="rArche"></div><p id="rArcheTxt"></p>
-        <div class="meta"><span id="rRank"></span><span id="rBal"></span></div>
-        <div class="badges" id="rBadges"></div></div>
+      <button class="btn primary sharebtn" id="btnShare">Поделиться характером котика</button>
+      <p class="sharehint">Картинку можно отправить в Telegram, MAX или VK</p>
+      <button class="btn mixbtn" id="btnMix">Смотреть собранный медиамикс</button>
       <p class="best" id="rBest"></p>
       
       <div class="actions">
-        <button class="btn primary" id="btnAgain">Ещё флайт</button>
+        <button class="btn" id="btnAgain">Сыграть ещё</button>
         
         <button class="btn" id="btnMenu">Сменить котика</button>
       </div>
       <p class="signoff">Год был трындец, <span>а ты молодец</span></p>
+    </div>
+  </section>
+
+  <!-- SHARE: shown when the phone's own share sheet is not available (desktop, some browsers) -->
+  <section class="screen" id="scrShare" hidden>
+    <div class="card">
+      <button class="close" id="btnShareClose" aria-label="Закрыть">✕</button>
+      <div class="eyebrow">Поделиться</div>
+      <h2>Картинка готова</h2>
+      <img class="shareimg" id="shareImg" alt="Карточка с характером котика" width="1080" height="1350">
+      <p class="sharetext" id="shareText"></p>
+      <div class="actions">
+        <a class="btn primary" id="btnShareSave" href="#" download="mediakot-2027.png">Сохранить картинку</a>
+        <button class="btn" id="btnShareCopy">Скопировать текст со ссылкой</button>
+      </div>
+      <p class="fine" id="shareStatus">Сохрани картинку и отправь её в Telegram, MAX или VK. На телефоне можно просто нажать на картинку и удерживать.</p>
+    </div>
+  </section>
+
+  <!-- MEDIA MIX: details on demand, so the result screen stays simple -->
+  <section class="screen" id="scrMix" hidden>
+    <div class="card">
+      <button class="close" id="btnMixClose" aria-label="Закрыть">✕</button>
+      <div class="eyebrow">Твой медиамикс</div>
+      <h2>Что собрал котик</h2>
+      <div class="split">
+        <div class="donut" id="rDonut"></div>
+        <ul id="rSplit"></ul>
+      </div>
+      <div class="balance">
+        <div class="bl-top"><span>Баланс микса</span><b id="rBal">0 из 100</b></div>
+        <div class="bar"><i id="rBalBar"></i></div>
+        <p>Каждый канал засчитывается до 20%, а каналы меньше 7% не засчитываются. Пять медиа поровну дают 100.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="rMixContacts">0</b><span>Млн контактов</span></div>
+        <div class="stat"><b id="rFreq">0</b><span>Частота</span></div>
+        <div class="stat"><b id="rTime">0:00</b><span>Длина флайта</span></div>
+        <div class="stat"><b id="rCaught">0</b><span>Слотов поймано</span></div>
+      </div>
+      <div class="badges" id="rBadges"></div>
+      <div class="actions"><button class="btn primary" id="btnMixBack">Назад к результату</button></div>
     </div>
   </section>
 
@@ -384,6 +444,8 @@ const MEDIA = {
 };
 MEDIA.tv.weight = .15; MEDIA.radio.weight = .2; MEDIA.blog.weight = .18; MEDIA.digi.weight = .35;
 const MKEYS = ['tv', 'radio', 'blog', 'digi', 'ooh'];
+const QUARTER = 15;      // seconds per quarter: Q1 0:00, Q2 0:15, Q3 0:30, Q4 (tree) 0:45, January 1:00
+const DECOR_H = 58;      // height of the festive fir garland along the bottom of the arena
 
 const POWERS = {
   coffee: { label: 'Кофе', hint: 'скорость', dur: 5, weight: .25 },
@@ -575,6 +637,58 @@ function catArt(g, kind, f, opts = {}) {
     g.restore();
   }
 }
+/* Festive fir garland (inspired by last year's greeting site): a seamless 440×64 tile of fir branches
+   with baubles, candy canes, gifts, stars and snowflakes. Used along the bottom of the arena and under the cards. */
+const DECOR_TW = 440, DECOR_TH = 64;
+function makeDecorStrip() {
+  const R = 2, cv = mk(DECOR_TW * R, DECOR_TH * R), g = cv.getContext('2d');
+  g.scale(R, R); g.lineJoin = 'round'; g.lineCap = 'round';
+  const seeded = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const branch = (x, y, len, ang, col) => {
+    g.save(); g.translate(x, y); g.rotate(ang); g.strokeStyle = col; g.lineWidth = 2.1;
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(len, 0);
+    for (let t = 3; t < len; t += 3) { const l = 8.5 * (1 - t / len * .55); g.moveTo(t, 0); g.lineTo(t + 4.5, -l); g.moveTo(t, 0); g.lineTo(t + 4.5, l); }
+    g.stroke(); g.restore();
+  };
+  const greens = ['#17573A', '#1F7246', '#2A8F57'];
+  for (let layer = 0; layer < 3; layer++) {
+    for (let x = -66; x < DECOR_TW + 66; x += 22) {
+      const k = ((x % DECOR_TW) + DECOR_TW) % DECOR_TW + layer * 1000;        // same seed at x and x+tile → seamless
+      const y = DECOR_TH - 4 - layer * 9 - seeded(k) * 6;
+      const dir = seeded(k + 7) > .5 ? 1 : -1;
+      branch(x, y, 34 + seeded(k + 3) * 12, dir > 0 ? -.35 - seeded(k + 5) * .4 : Math.PI + .35 + seeded(k + 5) * .4, greens[layer]);
+    }
+  }
+  const ink = () => { g.lineWidth = 2.2; g.strokeStyle = INK; g.stroke(); };
+  const bauble = (x, y, r, col) => {
+    g.fillStyle = '#C9A227'; g.fillRect(x - 3, y - r - 4, 6, 5); g.strokeStyle = INK; g.lineWidth = 1.6; g.strokeRect(x - 3, y - r - 4, 6, 5);
+    g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = col; g.fill(); ink();
+    g.beginPath(); g.arc(x - r * .35, y - r * .35, r * .28, 0, 7); g.fillStyle = 'rgba(255,255,255,.75)'; g.fill();
+  };
+  const cane = (x, y) => {
+    const path = () => { g.beginPath(); g.moveTo(x, y + 16); g.lineTo(x, y - 6); g.arc(x + 6, y - 6, 6, Math.PI, 0); };
+    path(); g.lineWidth = 7.5; g.strokeStyle = INK; g.stroke();
+    path(); g.lineWidth = 4.5; g.strokeStyle = WHITE; g.stroke();
+    g.save(); path(); g.lineWidth = 4.5; g.setLineDash([3, 3]); g.strokeStyle = RED; g.stroke(); g.restore();
+  };
+  const gift = (x, y, col, rib) => {
+    g.beginPath(); g.rect(x - 12, y - 9, 24, 19); g.fillStyle = col; g.fill(); ink();
+    g.fillStyle = rib; g.fillRect(x - 2.5, y - 9, 5, 19); g.fillRect(x - 12, y - 1.5, 24, 4);
+    g.beginPath(); g.ellipse(x - 5, y - 12, 5, 3.4, -.5, 0, 7); g.ellipse(x + 5, y - 12, 5, 3.4, .5, 0, 7); g.fillStyle = rib; g.fill(); ink();
+  };
+  const flake = (x, y, r) => {
+    g.strokeStyle = WHITE; g.lineWidth = 2;
+    g.beginPath(); for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; g.moveTo(x, y); g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } g.stroke();
+  };
+  const star = (x, y, r) => {
+    g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+    g.closePath(); g.fillStyle = '#FFC93C'; g.fill(); ink();
+  };
+  bauble(26, 40, 8, RED); cane(66, 36); gift(110, 42, RED, '#FFC93C'); flake(150, 34, 7); bauble(186, 44, 9, '#FFC93C');
+  star(226, 38, 9); bauble(262, 40, 7.5, WHITE); gift(304, 43, '#2A8F57', RED); cane(344, 37); bauble(380, 42, 8.5, RED); flake(416, 30, 6);
+  return cv;
+}
+
 /* Q4 New Year tree, sticker style. Art coords: star tip y≈-125, trunk bottom y≈80; shifted +16 so the
    sprite centre sits in the middle. Collider: circle at sprite (0, TREE_CY) with radius TREE_R. */
 const TREE_CY = 28, TREE_R = 80;
@@ -709,6 +823,8 @@ function buildCatSprites() {
   }
   for (const k of MKEYS) SPR.media[k] = disc(MEDIA[k].color, GLYPH[k], k === 'digi' ? 18 : 22);
   SPR.tree = sticker(treeArt, 184, 222);
+  SPR.decor = makeDecorStrip();
+  try { document.documentElement.style.setProperty('--decor', `url(${SPR.decor.toDataURL('image/png')})`); } catch (e) {}
 }
 function buildTextSprites() {
   for (const k in POWERS) SPR.power[k] = powerSprite(k);
@@ -745,6 +861,8 @@ function drawBackground(dt, t) {
   ctx.beginPath(); ctx.moveTo(0, H);
   for (let x = 0; x <= W + 40; x += 40) ctx.lineTo(x, H - 26 - 14 * Math.sin(x / 90) - 8 * Math.sin(x / 37));
   ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+  // festive fir garland along the bottom
+  if (SPR.decor) for (let x = 0; x < W; x += DECOR_TW) ctx.drawImage(SPR.decor, x, H - DECOR_TH + 4, DECOR_TW, DECOR_TH);
   // sparkles (sticker ✦)
   for (const s of stars) {
     ctx.fillStyle = `rgba(227,38,46,${s.a})`;
@@ -793,7 +911,7 @@ function reset() {
     t: 0, budget: 100, contacts: 0, by: { tv: 0, radio: 0, blog: 0, digi: 0, ooh: 0 }, caught: 0, best: null,
     items: [], haz: [], pows: [], fx: [], eff: { coffee: 0, magnet: 0, shield: 0, fire: 0, boom: 0 }, slow: 0, stun: 0, lastBoom: -99,
     hits: {}, got: {}, tree: null,
-    q: 1, mixShown: false, spawnT: .3, hazT: 22, powT: 7, endT: 0, paused: false,
+    q: 1, mixShown: false, spawnT: .3, hazT: 13, powT: 6, endT: 0, paused: false,
     mo: 0, moDur: 0, seen: {}, trail: [], trailT: 0,
     catX: W / 2, catY: (TOP + H) / 2, vx: 0, vy: 0, face: 1, walk: 0, tx: W / 2, ty: (TOP + H) / 2
   });
@@ -813,7 +931,7 @@ function mixBalance(by = G.by) {
 // ×1.0 for a single channel, +0.25 for every fully present channel, ×2.0 for a perfectly even five-way split
 function mixMult() { return 1 + clamp((mixBalance() - MIX_FAIR) / (1 - MIX_FAIR), 0, 1); }
 
-function arenaBounds(m) { return { x0: m, y0: TOP + m, x1: W - m, y1: H - m - 10 }; }
+function arenaBounds(m) { return { x0: m, y0: TOP + m, x1: W - m, y1: H - m - DECOR_H * .7 }; }
 
 function spawnItem() {
   const max = Math.min(22, 9 + G.t * .09);
@@ -833,7 +951,7 @@ function spawnItem() {
   }
 }
 function spawnHazard() {
-  const types = G.t < 45 ? ['budget', 'dead'] : ['budget', 'dead', 'trash'];
+  const types = G.t < 28 ? ['budget', 'dead'] : ['budget', 'dead', 'trash'];
   const type = pick(types), b = arenaBounds(50 * S);
   let x, y, tries = 0;
   do { x = rnd(b.x0, b.x1); y = rnd(b.y0, b.y1); tries++; } while (Math.hypot(x - G.catX, y - G.catY) < 260 * S && tries < 20);
@@ -842,7 +960,7 @@ function spawnHazard() {
 function spawnPower() {
   let r = Math.random(), type = 'coffee';
   // Brand Boom is rare: not before Q2 and at most once every 35 seconds
-  const pool = Object.keys(POWERS).filter(k => !(k === 'shield' && G.t < 25) && !(k === 'boom' && (G.t < 30 || G.t - G.lastBoom < 35)));
+  const pool = Object.keys(POWERS).filter(k => !(k === 'shield' && G.t < 14) && !(k === 'boom' && (G.t < 18 || G.t - G.lastBoom < 25)));
   const tw = pool.reduce((s, k) => s + POWERS[k].weight, 0); r *= tw;
   for (const k of pool) { if ((r -= POWERS[k].weight) <= 0) { type = k; break; } }
   if (type === 'boom') G.lastBoom = G.t;
@@ -883,7 +1001,7 @@ function fxBurst(x, y, color) {
 }
 
 let bannerTimer = 0;
-function banner(html, red = false, dur = 1.9) {
+function banner(html, red = false, dur = 2.9) {
   const el = $('#banner'); el.innerHTML = html; el.classList.toggle('red', red); el.classList.add('show');
   clearTimeout(bannerTimer); bannerTimer = setTimeout(() => el.classList.remove('show'), dur * 1000);
 }
@@ -925,7 +1043,7 @@ let momentHideT = 0;
 function moment(key, spr) {
   const M = MOMENTS[key];
   const first = !G.seen[key]; G.seen[key] = true;
-  G.moDur = G.mo = first ? 2.1 : 1.15;   // the first time is long enough to read, repeats are a quick beat
+  G.moDur = G.mo = first ? 3.1 : 2.15;   // the first time is long enough to read the joke, repeats are shorter
   const el = $('#moment');
   el.classList.toggle('bad', M.bad);
   $('#momentKick').textContent = M.kick; $('#momentTtl').textContent = M.ttl;
@@ -984,7 +1102,8 @@ function update(dt) {
   G.t += dt;
   const T = G.t;
   // quarters
-  const q = Math.min(5, 1 + Math.floor(T / 30));
+  // quarters are 15 s, so the Q4 tree shows up at 0:45, well before an average flight ends
+  const q = Math.min(5, 1 + Math.floor(T / QUARTER));
   if (q !== G.q) {
     G.q = q;
     if (q === 4 && !G.tree) { G.tree = { g: 0 }; moment('tree', SPR.tree); }
@@ -992,13 +1111,13 @@ function update(dt) {
   }
   if (G.tree && G.tree.g < 1) G.tree.g = Math.min(1, G.tree.g + dt / 1.1);
   // budget
-  G.budget -= (2.1 + T * .072) * dt;
+  G.budget -= (2.2 + T * .1) * dt;
   for (const k in G.eff) G.eff[k] = Math.max(0, G.eff[k] - dt);
   G.slow = Math.max(0, G.slow - dt); G.stun = Math.max(0, G.stun - dt);
 
   // spawns
   G.spawnT -= dt; if (G.spawnT <= 0) { spawnItem(); G.spawnT = Math.max(.32, 1.05 - T * .0065) * rnd(.7, 1.3); }
-  if (T > 24) { G.hazT -= dt; if (G.hazT <= 0) { spawnHazard(); G.hazT = Math.max(2.6, 8.5 - T * .045) * rnd(.8, 1.2); } }
+  if (T > 12) { G.hazT -= dt; if (G.hazT <= 0) { spawnHazard(); G.hazT = Math.max(2.6, 8.5 - T * .045) * rnd(.8, 1.2); } }
   G.powT -= dt; if (G.powT <= 0) { spawnPower(); G.powT = rnd(8, 12); }
 
   // cat
@@ -1286,7 +1405,9 @@ window.addEventListener('keydown', e => { if ((e.key === 'Escape' || e.key === '
 document.addEventListener('visibilitychange', () => { if (document.hidden && G.phase === 'play' && !G.paused) togglePause(); });
 
 /* ================= screens ================= */
-const scr = { hello: $('#scrHello'), menu: $('#scrMenu'), pause: $('#scrPause'), over: $('#scrOver'), board: $('#scrBoard') };
+const scr = { hello: $('#scrHello'), menu: $('#scrMenu'), pause: $('#scrPause'), over: $('#scrOver'), mix: $('#scrMix'), share: $('#scrShare'), board: $('#scrBoard') };
+$('#btnMix').onclick = () => show('mix');
+$('#btnMixClose').onclick = $('#btnMixBack').onclick = () => show('over');
 function show(name) { for (const k in scr) if (scr[k]) scr[k].hidden = k !== name; }
 // personal best lives only on this device (localStorage)
 function showBest() {
@@ -1369,16 +1490,185 @@ function badgesFor(bal, freq) {
   if (bal >= .95) out.push('Идеальный сплит');
   if (G.best && G.best.key === 'tv' && G.best.val >= 9 * .62) out.push('Поймал TVR 9+');
   if ((g.sogl || 0) >= 2) out.push('Дважды СОГЛ');
-  if (hitsTotal === 0 && G.t >= 40) out.push('Ни одной правки');
+  if (hitsTotal === 0 && G.t >= 30) out.push('Ни одной правки');
   if ((h.trash || 0) >= 2) out.push('Версия_' + (h.trash + 3) + '_финал');
   if ((h.budget || 0) >= 2) out.push('«Какой бюджет?» ×' + h.budget);
   if ((h.dead || 0) >= 2) out.push('Живу в дедлайнах');
-  if (G.t >= 120) out.push('Марафонец флайта');
+  if (G.t >= 85) out.push('Марафонец флайта');
   if (G.caught >= 150) out.push('Ловец слотов');
   if (freq >= 4.5) out.push('Частота зашкаливает');
   if ((g.coffee || 0) >= 3) out.push('Кофеиновый спринт');
   return out.slice(0, 4);
 }
+/* ---- Character picture: the player's own cat surrounded by the media that define the type ---- */
+function hexA(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; }
+const ARC_ANGLES = { 1: [38], 2: [148, 32], 3: [155, 90, 25], 4: [160, 114, 66, 20], 5: [165, 126, 90, 54, 15] };
+function drawTypeArt(cv, arche, share, cat) {
+  const c = cv.getContext('2d'), w = cv.width, h = cv.height, cx = w / 2, cy = h / 2 + 34;
+  c.clearRect(0, 0, w, h);
+  const ranked = MKEYS.slice().sort((a, b) => share[b] - share[a]);
+  let props, colors, crown = false, sleep = false, scatter = false;
+  if (arche === 'rookie') { props = [ranked[0]]; colors = ['#B9C4D2']; sleep = true; }
+  else if (arche === 'guru') { props = MKEYS.slice(); colors = [GOLD, RED]; crown = true; }
+  else if (arche === 'cross') { props = ranked.slice(0, 4); colors = props.map(k => MEDIA[k].color); }
+  else if (MEDIA[arche]) { props = [arche, arche, arche]; colors = [MEDIA[arche].color]; }
+  else if (arche.includes('+')) { const [a, b] = arche.split('+'); props = [a, b, a, b]; colors = [MEDIA[a].color, MEDIA[b].color]; }
+  else if (arche === 'bal') { props = ranked.slice(0, 3); colors = props.map(k => MEDIA[k].color); }
+  else { props = MKEYS.slice(); colors = ['#9AA3AE', '#C9CFD8']; scatter = true; }
+
+  // sunburst backdrop in the type's colours
+  const R = Math.min(w, h) * .5;
+  c.save(); c.translate(cx, cy - 20);
+  for (let i = 0; i < 20; i++) {
+    const a0 = i / 20 * Math.PI * 2, a1 = (i + .5) / 20 * Math.PI * 2;
+    c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, R, a0, a1); c.closePath(); c.fillStyle = hexA(colors[i % colors.length], .17); c.fill();
+  }
+  const halo = c.createRadialGradient(0, 0, 10, 0, 0, R);
+  halo.addColorStop(0, 'rgba(255,255,255,.95)'); halo.addColorStop(.55, 'rgba(255,255,255,.5)'); halo.addColorStop(1, 'rgba(255,255,255,0)');
+  c.fillStyle = halo; c.beginPath(); c.arc(0, 0, R, 0, 7); c.fill();
+  c.restore();
+  // little sparkles
+  c.fillStyle = hexA(colors[0], .55);
+  [[.12, .2, 9], [.88, .16, 7], [.08, .72, 6], [.93, .66, 9], [.5, .06, 6]].forEach(([fx, fy, s]) => {
+    const x = fx * w, y = fy * h;
+    c.beginPath(); c.moveTo(x, y - s); c.quadraticCurveTo(x, y, x + s, y); c.quadraticCurveTo(x, y, x, y + s); c.quadraticCurveTo(x, y, x - s, y); c.quadraticCurveTo(x, y, x, y - s); c.fill();
+  });
+
+  // the cat
+  const spr = sleep ? SPR.cat[cat + '_sleep'] : SPR.cat[cat + '_idle'];
+  const sc = sleep ? 1.15 : 1.42;
+  drawSpr(c, spr, cx, cy + 22, sc);
+  if (sleep) {
+    c.fillStyle = INK; c.font = '900 30px Unbounded, Arial Black, sans-serif'; c.textAlign = 'left';
+    c.fillText('z', cx + 70, cy - 70); c.font = '900 22px Unbounded, Arial Black, sans-serif'; c.fillText('z', cx + 96, cy - 98);
+  }
+  if (crown) {
+    const bx = cx + (cat === 'girl' ? 9 : 14) * sc, by = cy + 22 + (cat === 'girl' ? -68 : -76) * sc;
+    c.save(); c.translate(bx, by); c.rotate(.08);
+    c.beginPath(); c.moveTo(-34, 0); c.lineTo(-38, -34); c.lineTo(-17, -16); c.lineTo(0, -42); c.lineTo(17, -16); c.lineTo(38, -34); c.lineTo(34, 0); c.closePath();
+    c.fillStyle = '#FFC93C'; c.fill(); c.lineWidth = 4; c.strokeStyle = INK; c.lineJoin = 'round'; c.stroke();
+    [[-38, -34], [0, -42], [38, -34]].forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 5, 0, 7); c.fillStyle = WHITE; c.fill(); c.lineWidth = 2.5; c.stroke(); });
+    c.beginPath(); c.arc(0, -12, 6, 0, 7); c.fillStyle = RED; c.fill(); c.lineWidth = 2.5; c.stroke();
+    c.restore();
+  }
+  // media around the cat
+  const arcR = 225, arcY = cy + 40;
+  props.forEach((k, i) => {
+    let x, y, rot = 0, s = 1.45;
+    if (scatter) {
+      const spots = [[.14, .3], [.84, .26], [.2, .74], [.86, .7], [.62, .12]];
+      x = spots[i][0] * w; y = spots[i][1] * h; rot = (i % 2 ? 1 : -1) * (.3 + i * .08); s = 1.1 + (i % 3) * .15;
+    } else {
+      const deg = ARC_ANGLES[props.length][i], a = deg * Math.PI / 180;
+      x = cx + Math.cos(a) * arcR; y = arcY - Math.sin(a) * arcR;
+      if (props.length === 3 && MEDIA[arche] && i === 1) s = 1.75;   // mono types: the middle one is the biggest
+    }
+    c.save(); c.translate(x, y); c.rotate(rot); drawSpr(c, SPR.media[k], 0, 0, s); c.restore();
+  });
+  if (scatter) { c.fillStyle = RED; c.font = '900 40px Unbounded, Arial Black, sans-serif'; c.textAlign = 'center'; c.fillText('?!', cx + 120, cy - 60); }
+}
+
+/* ================= share card ================= */
+const SITE_URL = 'https://hny2027.mediafuturism.ru';
+// Cyrillic glyphs must be requested explicitly, otherwise only the Latin subset loads and the card falls back to Arial
+let fontsForCard = null;
+function ensureCardFonts() {
+  if (!fontsForCard) {
+    const sample = 'С Новым 2027 годом! Характер котика Классик эфира Гуру медиамикса Сеньор-медиапланер';
+    fontsForCard = document.fonts
+      ? Promise.race([Promise.all(['900 40px Unbounded', '400 30px Rubik', '700 30px Rubik', '800 30px Rubik'].map(f => document.fonts.load(f, sample))), new Promise(r => setTimeout(r, 2500))]).catch(() => {})
+      : Promise.resolve();
+  }
+  return fontsForCard;
+}
+// 1080×1350 card: greeting, logos, the cat's character picture, name, description, career rank, garland, site address
+function drawShareCard(c, d) {
+  const W = 1080, H = 1350;
+  const round = (x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+  c.fillStyle = RED; c.fillRect(0, 0, W, H);
+  const seeded = n => { const x = Math.sin(n * 91.7 + 13.1) * 43758.5453; return x - Math.floor(x); };
+  for (let i = 0; i < 70; i++) { c.fillStyle = `rgba(255,255,255,${.18 + seeded(i + 300) * .3})`; c.beginPath(); c.arc(seeded(i) * W, seeded(i + 100) * H, 2 + seeded(i + 200) * 5, 0, 7); c.fill(); }
+  c.fillStyle = WHITE; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  c.font = '900 58px Unbounded, Arial Black, sans-serif'; c.fillText('С Новым 2027 годом!', W / 2, 108);
+
+  const cx = 60, cy = 150, cw = W - 120, ch = 1000;
+  round(cx, cy + 14, cw, ch, 48); c.fillStyle = INK; c.fill();
+  round(cx, cy, cw, ch, 48); c.fillStyle = WHITE; c.fill(); c.lineWidth = 6; c.strokeStyle = INK; c.stroke();
+
+  const um = $('.logos .um'), mf = $('.logos .mf'), lh = 74;
+  if (um && mf && um.complete && mf.complete && mf.naturalWidth) {
+    const mfW = mf.naturalWidth / mf.naturalHeight * lh * 1.25, lx = W / 2 - (lh + 22 + mfW) / 2;
+    c.drawImage(um, lx, cy + 40, lh, lh); c.drawImage(mf, lx + lh + 22, cy + 40 - lh * .125, mfW, lh * 1.25);
+  }
+  c.fillStyle = RED; c.font = '700 30px Rubik, Arial, sans-serif';
+  c.fillText((d.cat === 'girl' ? 'ХАРАКТЕР МОЕЙ КОШЕЧКИ-МЕДИАПЛАНЕРА' : 'ХАРАКТЕР МОЕГО КОТИКА-МЕДИАПЛАНЕРА').split('').join(' '), W / 2, cy + 180);
+
+  const art = mk(600, 420); drawTypeArt(art, d.arche, d.share, d.cat);
+  c.drawImage(art, W / 2 - 350, cy + 196, 700, 490);
+
+  c.fillStyle = INK; let fs = 78;
+  do { c.font = `900 ${fs}px Unbounded, Arial Black, sans-serif`; fs -= 4; } while (c.measureText(d.name).width > cw - 90 && fs > 44);
+  c.fillText(d.name, W / 2, cy + 762);
+  c.fillStyle = '#5B6470'; c.font = '400 33px Rubik, Arial, sans-serif';
+  const lines = []; let line = '';
+  for (const w of d.text.split(' ')) { const t = line ? line + ' ' + w : w; if (c.measureText(t).width > cw - 150 && line) { lines.push(line); line = w; } else line = t; }
+  if (line) lines.push(line);
+  if (lines.length > 2) { lines.length = 2; lines[1] = lines[1].replace(/[\s,.:]*\S*$/, '') + '…'; }
+  lines.forEach((l, i) => c.fillText(l, W / 2, cy + 814 + i * 42));
+
+  c.font = '800 36px Rubik, Arial, sans-serif';
+  const pw = Math.max(560, c.measureText(d.rank).width + 120), ph = 70, py = cy + ch - 118;
+  round(W / 2 - pw / 2, py, pw, ph, ph / 2); c.fillStyle = INK; c.fill();
+  c.fillStyle = WHITE; c.fillText(d.rank, W / 2, py + 47);
+
+  if (SPR.decor) {
+    const th = 92, tw = SPR.decor.width / SPR.decor.height * th;
+    c.save(); c.beginPath(); c.rect(cx - 10, 0, cw + 20, H); c.clip();
+    for (let gx = cx - 20; gx < cx + cw + 20; gx += tw) c.drawImage(SPR.decor, gx, cy + ch - 34, tw, th);
+    c.restore();
+  }
+  c.fillStyle = WHITE; c.font = '800 38px Rubik, Arial, sans-serif';
+  c.fillText(d.cat === 'girl' ? 'Какой характер у твоей кошечки?' : 'Какой характер у твоего котика?', W / 2, H - 96);
+  c.font = '900 40px Unbounded, Arial Black, sans-serif';
+  c.fillText(SITE_URL.replace(/^\w+:\/\//, ''), W / 2, H - 42);
+}
+// the picture is prepared as soon as the result shows, so the tap on "Share" can open the share sheet right away
+let shareFile = null, shareUrl = null, shareText = '', shareJob = 0;
+async function prepareShare(d) {
+  const job = ++shareJob; shareFile = null;
+  shareText = `${d.cat === 'girl' ? 'Моя кошечка-медиапланер' : 'Мой котик-медиапланер'}: «${d.name}». А какой характер у твоего? ${SITE_URL}`;
+  try {
+    await ensureCardFonts();
+    if (job !== shareJob) return;
+    const cv = mk(1080, 1350); drawShareCard(cv.getContext('2d'), d);
+    const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+    if (job !== shareJob || !blob) return;
+    if (shareUrl) URL.revokeObjectURL(shareUrl);
+    shareUrl = URL.createObjectURL(blob);
+    shareFile = new File([blob], 'mediakot-2027.png', { type: 'image/png' });
+  } catch (e) { shareFile = null; }
+}
+function openShareWindow() {
+  $('#shareImg').src = shareUrl || '';
+  $('#btnShareSave').href = shareUrl || '#';
+  $('#shareText').textContent = shareText;
+  show('share');
+}
+$('#btnShare').onclick = () => {
+  if (!shareFile) { $('#btnShare').textContent = 'Готовим картинку…'; setTimeout(() => { $('#btnShare').textContent = 'Поделиться характером котика'; if (shareFile) $('#btnShare').click(); }, 700); return; }
+  const payload = { files: [shareFile], title: 'Медиакот 2027', text: shareText };
+  if (navigator.canShare && navigator.share && navigator.canShare({ files: [shareFile] })) {
+    navigator.share(payload).catch(e => { if (!e || e.name !== 'AbortError') openShareWindow(); });
+  } else openShareWindow();
+};
+$('#btnShareCopy').onclick = () => {
+  const st = $('#shareStatus');
+  const done = () => { st.textContent = 'Текст со ссылкой скопирован. Вставь его в сообщение вместе с картинкой.'; };
+  const manual = () => { st.textContent = 'Не получилось скопировать автоматически. Выдели текст над кнопками и скопируй его.'; };
+  try { navigator.clipboard.writeText(shareText).then(done, manual); } catch (e) { manual(); }
+};
+$('#btnShareClose').onclick = () => show('over');
+
 let lastResult = null;
 function showResults() {
   hideMoment(); G.phase = 'over'; app.classList.remove('playing'); $('#hud').hidden = true;
@@ -1395,8 +1685,11 @@ function showResults() {
   lastResult = { contacts, reach, freq: Math.round(freq * 10) / 10, time: Math.round(G.t), caught: G.caught, arche,
     archeName: ARCH[arche][0], rank, balance: Math.round(bal * 100), split: MKEYS.map(k => Math.round(share[k] * 100)), cat: G.cat };
 
-  $('#rContacts').firstChild.nodeValue = fmt(contacts);
+  $('#rContacts').textContent = fmt(contacts);
+  $('#rMixContacts').textContent = fmt(contacts);
   $('#rReach').textContent = reach + '%';
+  drawTypeArt($('#rPic'), arche, share, G.cat);
+  prepareShare({ cat: G.cat, arche, share, name: ARCH[arche][0], text: ARCH[arche][1], rank });
   $('#rFreq').textContent = fmt(freq);
   $('#rTime').textContent = Math.floor(G.t / 60) + ':' + String(Math.floor(G.t % 60)).padStart(2, '0');
   $('#rCaught').textContent = G.caught;
@@ -1412,7 +1705,8 @@ function showResults() {
   });
   $('#rArche').textContent = ARCH[arche][0]; $('#rArcheTxt').textContent = ARCH[arche][1];
   $('#rRank').textContent = rank;
-  $('#rBal').textContent = 'Баланс микса ' + Math.round(bal * 100) + ' из 100';
+  $('#rBal').textContent = Math.round(bal * 100) + ' из 100';
+  $('#rBalBar').style.transform = `scaleX(${clamp(bal, 0, 1)})`;
   const bx = $('#rBadges'); bx.textContent = '';
   badges.forEach(t => { const s = document.createElement('span'); s.textContent = t; bx.append(s); });
   bx.hidden = !badges.length;
